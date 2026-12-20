@@ -76,24 +76,24 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
 
         texture = new TextureView(ctx);
         texture.setSurfaceTextureListener(this);
-        addView(texture, new LayoutParams(MATCH_PARENT, MATCH_PARENT));
+        addView(texture, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         thumb = new ImageView(ctx);
         thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        addView(thumb, new LayoutParams(MATCH_PARENT, MATCH_PARENT));
+        addView(thumb, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // Gradasi tipis di bawah agar teks terbaca tanpa kotak latar
         View scrim = new View(ctx);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
                 new int[]{0xCC000000, 0x00000000});
         scrim.setBackground(g);
-        addView(scrim, new LayoutParams(MATCH_PARENT, dp(ctx, 280), Gravity.BOTTOM));
+        addView(scrim, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 280), Gravity.BOTTOM));
 
         // Status (memuat / gagal)
         statusView = text(ctx, 14, false);
         statusView.setGravity(Gravity.CENTER);
         statusView.setPadding(dp(ctx, 24), 0, dp(ctx, 24), 0);
-        addView(statusView, new LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER));
+        addView(statusView, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
 
         // Ikon play/pause sementara
         int badgeSize = dp(ctx, 84);
@@ -113,14 +113,14 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         authorView = text(ctx, 16, true);
         authorView.setMaxLines(1);
         authorView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        infoBlock.addView(authorView, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+        infoBlock.addView(authorView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         titleView = text(ctx, 15, false);
         titleView.setMaxLines(2);
         titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         titleLp.topMargin = dp(ctx, 8);
         infoBlock.addView(titleView, titleLp);
-        addView(infoBlock, new LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM | Gravity.START));
+        addView(infoBlock, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.START));
 
         // Kolom tombol kanan-bawah: unduh di atas, bagikan di bawah
         actionColumn = new LinearLayout(ctx);
@@ -132,7 +132,7 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         shareLp.topMargin = dp(ctx, 14);
         actionColumn.addView(downloadButton, new LinearLayout.LayoutParams(dp(ctx, 52), dp(ctx, 52)));
         actionColumn.addView(shareButton, shareLp);
-        addView(actionColumn, new LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM | Gravity.END));
+        addView(actionColumn, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END));
 
         // Progress tipis di tepi bawah
         progress = new ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal);
@@ -140,7 +140,7 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         progress.setProgress(0);
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.WHITE));
         progress.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0x33FFFFFF));
-        addView(progress, new LayoutParams(MATCH_PARENT, dp(ctx, 3), Gravity.BOTTOM));
+        addView(progress, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 3), Gravity.BOTTOM));
 
         setBottomInset(0);
     }
@@ -152,7 +152,7 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         icon.setImageResource(iconRes);
         int p = dp(ctx, 13);
         icon.setPadding(p, p, p, p);
-        box.addView(icon, new LayoutParams(MATCH_PARENT, MATCH_PARENT));
+        box.addView(icon, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return box;
     }
 
