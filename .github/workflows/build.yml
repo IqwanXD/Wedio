@@ -39,24 +39,17 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      # Keystore debug disimpan sebagai GitHub Secret (base64). File .jks tidak masuk repo.
-      - name: Siapkan keystore debug dari Secrets
-        env:
-          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
-          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
-          DEBUG_KEY_ALIAS: ${{ secrets.DEBUG_KEY_ALIAS }}
-          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+      - name: Siapkan keystore debug dari root repository
         run: |
-          if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "::error::Secret DEBUG_KEYSTORE_BASE64 belum diisi"
+          if [ ! -f "$GITHUB_WORKSPACE/debug.jks" ]; then
+            echo "::error::File debug.jks tidak ditemukan di root repository"
             exit 1
           fi
-          echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/debug.jks"
           {
-            echo "DEBUG_KEYSTORE_FILE=$RUNNER_TEMP/debug.jks"
-            echo "DEBUG_KEYSTORE_PASSWORD=$DEBUG_KEYSTORE_PASSWORD"
-            echo "DEBUG_KEY_ALIAS=$DEBUG_KEY_ALIAS"
-            echo "DEBUG_KEY_PASSWORD=$DEBUG_KEY_PASSWORD"
+            echo "DEBUG_KEYSTORE_FILE=$GITHUB_WORKSPACE/debug.jks"
+            echo "DEBUG_KEYSTORE_PASSWORD=android"
+            echo "DEBUG_KEY_ALIAS=debug"
+            echo "DEBUG_KEY_PASSWORD=android"
           } >> "$GITHUB_ENV"
 
       - name: Build debug
