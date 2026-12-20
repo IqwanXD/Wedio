@@ -1,0 +1,4 @@
+Nama proyek: WedioShorts-NewPipe
+Nama aplikasi: Wedio
+Nama paket: com.wedio.app
+Versi: 1.1 (2)
