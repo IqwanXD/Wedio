@@ -127,10 +127,19 @@ final class ShortsSource {
 
     /** Ambil URL stream untuk satu video. Hasil disimpan sebentar agar tidak diambil ulang. */
     static Media resolve(String id) throws Exception {
+        return resolve(id, false);
+    }
+
+    /** Resolve ulang dan buang URL lama; dipakai saat pemutar melaporkan URL gagal. */
+    static Media resolve(String id, boolean refresh) throws Exception {
         init();
         synchronized (RESOLVED) {
-            Media cached = RESOLVED.get(id);
-            if (cached != null && System.currentTimeMillis() - cached.createdMs < RESOLVE_TTL_MS) return cached;
+            if (refresh) {
+                RESOLVED.remove(id);
+            } else {
+                Media cached = RESOLVED.get(id);
+                if (cached != null && System.currentTimeMillis() - cached.createdMs < RESOLVE_TTL_MS) return cached;
+            }
         }
         StreamInfo info = StreamInfo.getInfo(ServiceList.YouTube,
                 "https://www.youtube.com/watch?v=" + id);
@@ -172,6 +181,12 @@ final class ShortsSource {
             RESOLVED.put(id, m);
         }
         return m;
+    }
+
+    static void evict(String id) {
+        synchronized (RESOLVED) {
+            RESOLVED.remove(id);
+        }
     }
 
     /** Ambil videoId dari URL /shorts/ID, watch?v=ID, atau youtu.be/ID. Kosong bila tidak ketemu. */

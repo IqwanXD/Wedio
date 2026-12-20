@@ -222,13 +222,14 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         final long my = token;
         ShortsSource.POOL.execute(() -> {
             try {
-                final ShortsSource.Media m = ShortsSource.resolve(it.id);
+                final ShortsSource.Media m = ShortsSource.resolve(it.id, true);
                 MAIN.post(() -> {
                     if (my != token) return;
                     media = m;
                     openPlayer();
                 });
             } catch (Exception e) {
+                android.util.Log.e("ShortPage", "Gagal resolve Short " + it.id, e);
                 MAIN.post(() -> {
                     if (my == token) setStatus("Gagal memuat. Ketuk untuk coba lagi");
                 });
@@ -266,7 +267,9 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         });
         mp.setOnErrorListener((p, what, extra) -> {
             if (p == player) {
+                android.util.Log.w("ShortPage", "MediaPlayer gagal what=" + what + " extra=" + extra);
                 media = null;                    // URL bisa kedaluwarsa: ambil ulang saat dicoba lagi
+                if (item != null) ShortsSource.evict(item.id);
                 releasePlayer();
                 setStatus("Video gagal diputar. Ketuk untuk coba lagi");
             }
@@ -276,6 +279,9 @@ final class ShortPage extends FrameLayout implements TextureView.SurfaceTextureL
         try {
             Map<String, String> headers = new HashMap<>();
             headers.put("User-Agent", NewPipeDownloader.UA);
+            headers.put("Referer", "https://www.youtube.com/");
+            headers.put("Origin", "https://www.youtube.com");
+            headers.put("Accept", "*/*");
             mp.setDataSource(getContext(), Uri.parse(url), headers);
             mp.prepareAsync();
         } catch (IOException | RuntimeException e) {
