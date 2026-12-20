@@ -1,0 +1,14 @@
+// Proyek Wedio Shorts: tanpa AndroidX dan tanpa AppCompat.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.1'
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
